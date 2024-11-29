@@ -10,3 +10,4 @@
 # Will come (maybe) later
 
 - [ ] Custom CSS
+- [ ] Add a button to download media locally via browser download
