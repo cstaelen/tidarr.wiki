@@ -1,6 +1,7 @@
 # Coming soon
 
-- [ ] Add option to show a login form
+- [x] Add option to show a login form
+- [x] Optional force and remember selected quality search filter 
 - [x] Unleash MAX tidal quality (24bits 192khz)
 - [x] Add options to override permissions with PUID & PGID
 - [x] Filter results by quality
