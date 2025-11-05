@@ -1,5 +1,3 @@
-# Tidarr API Documentation
-
 This documentation describes how to use the Tidarr REST API with curl to automate downloads and manage your instance.
 
 ## Table of Contents
