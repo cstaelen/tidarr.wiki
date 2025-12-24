@@ -1,6 +1,6 @@
 Tidarr can be integrated with Lidarr as a Newznab indexer to automatically search and download albums from Tidal. This allows you to leverage Lidarr's powerful library management while using Tidarr for high-quality music downloads.
 
-You can use the feature by pulling `cstaelen/tidarr:lidarr` docker image.
+You can use the feature by pulling **`cstaelen/tidarr:lidarr`** docker image 🐳.
 
 ## Table of Contents
 
