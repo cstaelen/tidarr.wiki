@@ -57,7 +57,7 @@ If there is no Usenet download client, you must add Lidarr's **Usenet Blackhole*
 3. Configure:
    - **Name**: Tidarr Blackhole
    - **Nzb Folder**: Any temporary folder (e.g., `/tmp`)
-   - **Watch Folder**: Leave empty (not needed)
+   - **Watch Folder**: Any temporary folder (e.g., `/tmp`)
 4. Click **Test** and **Save**
 
 ### 3. Verify Music Library Path
