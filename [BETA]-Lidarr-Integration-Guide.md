@@ -2,12 +2,24 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
 
 ## Table of Contents
 
+
 - [Quick Setup](#quick-setup)
+  - [1. Configure Download Client](#1-configure-download-client)
+  - [2. Add Tidarr as an Indexer in Lidarr](#2-add-tidarr-as-an-indexer-in-lidarr)
+  - [3. Verify Music Library Path](#3-verify-music-library-path)
 - [How It Works](#how-it-works)
-- [Configuration Options](#configuration-options)
-- [Search Algorithm](#search-algorithm)
-- [Troubleshooting](#troubleshooting)
+  - [Workflow](#workflow)
+  - [Architecture](#architecture)
+- [How Search Works](#how-search-works)
+  - [Search Process](#search-process)
+  - [What to Expect](#what-to-expect)
+  - [Search Tips](#search-tips)
+  - [When No Results Are Found](#when-no-results-are-found)
 - [Advanced Topics](#advanced-topics)
+  - [API Endpoints](#api-endpoints)
+  - [Release Processing](#release-processing)
+  - [Queue Management](#queue-management)
+- [Resources](#resources)
 
 ## Quick Setup
 
