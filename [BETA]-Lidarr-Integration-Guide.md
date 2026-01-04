@@ -2,7 +2,6 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
 
 ## Table of Contents
 
-
 - [Quick Setup](#quick-setup)
   - [1. Configure Download Client](#1-configure-download-client)
   - [2. Add Tidarr as an Indexer in Lidarr](#2-add-tidarr-as-an-indexer-in-lidarr)
@@ -22,8 +21,6 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
 - [Resources](#resources)
 
 ## Quick Setup
-
-First thing first, pull specific docker image : `cstaelen/tidarr:lidarr` 🐳
 
 > **Important:** Configure the download client FIRST (step 1), then the indexer (step 2). The indexer configuration needs to reference the download client you create.
 
