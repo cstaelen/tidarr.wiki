@@ -23,7 +23,6 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
   - [Lidarr doesn't detect completed downloads](#lidarr-doesnt-detect-completed-downloads)
   - [Downloads fail with authentication errors](#downloads-fail-with-authentication-errors)
   - [No search results from Tidarr](#no-search-results-from-tidarr)
-  - [Lidarr imports files but doesn't clean up `.processing` folder](#lidarr-imports-files-but-doesnt-clean-up-processing-folder)
 - [Resources](#resources)
 
 ## Quick Setup
@@ -353,13 +352,6 @@ services:
 3. **API key invalid**: Verify indexer API key in Lidarr matches Tidarr
 4. **Network issues**: Check Tidarr logs for connection errors
 
-### Lidarr imports files but doesn't clean up `.processing` folder
-
-**Symptom:** Files accumulate in `/shared/.processing/{id}/` after successful imports.
-
-**Cause:** This is expected behavior. Lidarr copies (not moves) files during import.
-
-**Solution:** Files in `.processing/{id}/` can be safely deleted after Lidarr completes the import. Consider adding a cleanup script or relying on Tidarr's startup cleanup (removes orphaned folders automatically).
 
 ## Resources
 
