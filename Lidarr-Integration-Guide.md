@@ -7,7 +7,7 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
 - [Quick Setup](#quick-setup)
   - [1. Configure Download Client](#1-configure-download-client)
   - [2. Add Tidarr as an Indexer in Lidarr](#2-add-tidarr-as-an-indexer-in-lidarr)
-  - [3. Verify Music Library Path](#3-verify-music-library-path)
+  - [3. Configure Shared Volumes](#3-configure-shared-volumes)
 - [How It Works](#how-it-works)
   - [Workflow](#workflow)
   - [Architecture](#architecture)
@@ -19,7 +19,11 @@ Tidarr can be integrated with Lidarr as a Newznab indexer to automatically searc
 - [Advanced Topics](#advanced-topics)
   - [API Endpoints](#api-endpoints)
   - [Release Processing](#release-processing)
-  - [Queue Management](#queue-management)
+- [Troubleshooting](#troubleshooting)
+  - [Lidarr doesn't detect completed downloads](#lidarr-doesnt-detect-completed-downloads)
+  - [Downloads fail with authentication errors](#downloads-fail-with-authentication-errors)
+  - [No search results from Tidarr](#no-search-results-from-tidarr)
+  - [Lidarr imports files but doesn't clean up `.processing` folder](#lidarr-imports-files-but-doesnt-clean-up-processing-folder)
 - [Resources](#resources)
 
 ## Quick Setup
