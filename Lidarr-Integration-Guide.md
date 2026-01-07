@@ -112,7 +112,7 @@ services:
 
   lidarr:
     volumes:
-      - /path/to/shared/.processing:/shared/.processing # Same path as Tidarr
+      - /path/to/shared/.processing:/shared/.processing # Same path as Tidarr `download_path` (config.toml)
       - /path/to/music:/music
 ```
 
