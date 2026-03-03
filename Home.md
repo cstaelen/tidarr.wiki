@@ -7,8 +7,8 @@
 
 ## Custom scripts made by users
 
-### Update artists metadata separator to fit with Navidrome and Jellyfin
+#### Update artists metadata separator to fit with Navidrome and Jellyfin
 https://github.com/cstaelen/tidarr/issues/556#issuecomment-3958832710
 
-### Add "Explicit" metadata in tracks
+#### Add "Explicit" metadata in tracks
 https://github.com/cstaelen/tidarr/discussions/663#discussioncomment-15949651
