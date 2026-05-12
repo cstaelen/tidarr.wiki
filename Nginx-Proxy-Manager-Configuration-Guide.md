@@ -1,3 +1,5 @@
+# Nginx Proxy Manager Configuration Guide
+
 This guide explains how to properly configure Nginx Proxy Manager (NPM) as a reverse proxy for Tidarr to ensure real-time updates work correctly.
 
 ## Table of Contents
@@ -179,7 +181,7 @@ Look for any errors related to your proxy host configuration.
 Test that Tidarr works when accessed directly:
 
 ```bash
-curl http://tidarr:8484/api/check
+curl http://tidarr:8484/api/settings
 ```
 
 **3. Test SSE Endpoint Directly**
@@ -211,6 +213,52 @@ docker network inspect <network_name>
 - Using wrong Tidarr hostname/IP in proxy configuration
 - Having `proxy_buffering on` (default Nginx behavior)
 
+---
+
+## Configuration Example (Docker Compose)
+
+If you're running both NPM and Tidarr with Docker Compose, ensure they're on the same network:
+
+```yaml
+version: '3.8'
+
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-proxy-manager
+    ports:
+      - "80:80"
+      - "81:81"
+      - "443:443"
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy_network
+
+  tidarr:
+    image: ghcr.io/cstaelen/tidarr:latest
+    container_name: tidarr
+    environment:
+      - ADMIN_PASSWORD=your_password
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - ./shared:/shared
+      - ./library:/music
+    networks:
+      - proxy_network
+
+networks:
+  proxy_network:
+    driver: bridge
+
+volumes:
+  npm_data:
+  npm_letsencrypt:
+```
+
+In this setup, use `http://tidarr:8484` as the forward address in NPM.
 
 ---
 
@@ -227,7 +275,3 @@ docker network inspect <network_name>
 This guide is based on the solution found in [Issue #425](https://github.com/cstaelen/tidarr/issues/425).
 
 Thanks to the community for identifying and solving this issue!
-
----
-
-*Some parts of this guide were generated with the help of AI. While I've made every effort to ensure accuracy, please verify the information with your specific setup*

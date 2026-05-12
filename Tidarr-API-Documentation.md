@@ -1,3 +1,5 @@
+# Tidarr API Documentation
+
 This documentation describes how to use the Tidarr REST API to automate downloads and manage your instance.
 
 ## Table of Contents
@@ -7,6 +9,7 @@ This documentation describes how to use the Tidarr REST API to automate download
 - [Playback Endpoints](#playback-endpoints)
 - [Download Endpoints](#download-endpoints)
 - [Queue Management](#queue-management)
+  - [Single download (NO\_DOWNLOAD mode)](#single-download-no_download-mode)
 - [History Endpoints](#history-endpoints)
 - [Configuration Endpoints](#configuration-endpoints)
 - [Synchronization Endpoints (watch list)](#synchronization-endpoints)
@@ -212,7 +215,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/album/251082404",
       "type": "album",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -227,7 +230,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/track/123456789",
       "type": "track",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -242,7 +245,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/video/123456789",
       "type": "video",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -257,7 +260,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/playlist/abc123-def456",
       "type": "playlist",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -272,7 +275,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/mix/000000000000000000000000",
       "type": "mix",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -287,7 +290,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/artist/3566315",
       "type": "artist",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -302,7 +305,7 @@ curl -X POST http://localhost:8484/api/save \
     "item": {
       "url": "https://listen.tidal.com/artist/3566315",
       "type": "artist_videos",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -317,7 +320,7 @@ curl -X POST http://localhost:8484/api/save \
   -d '{
     "item": {
       "type": "favorite_albums",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 
@@ -328,7 +331,7 @@ curl -X POST http://localhost:8484/api/save \
   -d '{
     "item": {
       "type": "favorite_tracks",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 
@@ -339,7 +342,7 @@ curl -X POST http://localhost:8484/api/save \
   -d '{
     "item": {
       "type": "favorite_playlists",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 
@@ -350,7 +353,7 @@ curl -X POST http://localhost:8484/api/save \
   -d '{
     "item": {
       "type": "favorite_videos",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 
@@ -361,7 +364,7 @@ curl -X POST http://localhost:8484/api/save \
   -d '{
     "item": {
       "type": "favorite_artists",
-      "status": "queue"
+      "status": "queue_download"
     }
   }'
 ```
@@ -407,6 +410,47 @@ curl -X DELETE http://localhost:8484/api/remove-finished \
 
 ## Queue Management
 
+### Get queue list
+
+Supports optional pagination via `offset` and `limit` query parameters.
+
+```bash
+curl http://localhost:8484/api/queue/list \
+  -H "X-Api-Key: your-api-key"
+
+# Paginated
+curl "http://localhost:8484/api/queue/list?offset=0&limit=50" \
+  -H "X-Api-Key: your-api-key"
+```
+
+**Response:**
+```json
+{
+  "total": 42,
+  "offset": 0,
+  "limit": null,
+  "queue": [
+    {
+      "id": "251082404",
+      "type": "album",
+      "title": "Album Name",
+      "artist": "Artist Name",
+      "quality": "max",
+      "status": "finished",
+      "url": "http://www.tidal.com/album/251082404",
+      "loading": false,
+      "error": false
+    }
+  ]
+}
+```
+
+**Possible `status` values:** `queue_download`, `download`, `queue_processing`, `processing`, `finished`, `error`
+
+> `limit` is `null` when no limit is specified (all items returned).
+
+---
+
 ### Pause the queue
 
 ```bash
@@ -448,6 +492,26 @@ curl http://localhost:8484/api/queue/status \
 }
 ```
 
+### Single download (NO_DOWNLOAD mode)
+
+Trigger a one-off download for a specific queued item, bypassing the `NO_DOWNLOAD` mode pause. The item goes through the full download pipeline (beets, move to library, notifications) and ends up as `finished`.
+
+```bash
+curl -X POST http://localhost:8484/api/single-download \
+  -H "X-Api-Key: your-api-key" \
+  -H 'Content-Type: application/json' \
+  -d '{"id": "251082404"}'
+```
+
+**Response:** `204 No Content`
+
+**Behavior:**
+- Item is downloaded immediately, bypassing the paused queue
+- Full post-processing pipeline runs (beets, permissions, move, notifications)
+- Item ends as `finished` in the queue
+
+**Error:** `500` if the item is not found.
+
 ---
 
 ## History Endpoints
@@ -463,15 +527,7 @@ curl http://localhost:8484/api/history/list \
 
 **Response:**
 ```json
-[
-  {
-    "id": "251082404",
-    "type": "album",
-    "url": "https://listen.tidal.com/album/251082404",
-    "title": "Album Name",
-    "downloadedAt": 1234567890
-  }
-]
+["251082404", "77610756", "123456789"]
 ```
 
 ---
@@ -515,6 +571,20 @@ curl http://localhost:8484/api/settings \
   }
 }
 ```
+
+---
+
+### Run Tidal authentication flow
+
+```bash
+GET /api/run-token
+```
+
+SSE endpoint that initiates the Tidal device authentication flow. Opens a stream that sends authentication events (login URL, status updates) until authentication completes or fails.
+
+**Response:** `text/event-stream`
+
+**Note:** This endpoint is used by the web UI during initial Tidal setup. Events are streamed until authentication completes.
 
 ---
 
